@@ -1,17 +1,17 @@
 # EyeVector
 
-A Minecraft mod that calculates stronghold coordinates using triangulation from Eye of Ender throw trajectories. Available for both Fabric and NeoForge.
+A Minecraft mod that calculates stronghold coordinates using triangulation from Eye of Ender throw trajectories. This branch is the NeoForge build for Minecraft 1.21.1; see `main` for newer versions and Fabric.
 
 ## Requirements
 
-- **Minecraft**: 26.1 - 26.2
-- **Loader**: Fabric Loader 0.19.3+ (with Fabric API) or NeoForge 26.2.0.87+
-- **Java**: 25+
+- **Minecraft**: 1.21.1
+- **Loader**: NeoForge 21.1+
+- **Java**: 21+
 
 ## Installation
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) + [Fabric API](https://modrinth.com/mod/fabric-api), or [NeoForge](https://neoforged.net/)
-2. Download the matching EyeVector jar (`eyevector-*.jar` for Fabric, `eyevector-neoforge-*.jar` for NeoForge) from [Releases](../../releases)
+1. Install [NeoForge](https://neoforged.net/) for 1.21.1
+2. Download `eyevector-neoforge-2.1.1+mc1.21.1.jar` from [Releases](../../releases)
 3. Place the `.jar` file in your `.minecraft/mods` folder
 
 ## Usage
