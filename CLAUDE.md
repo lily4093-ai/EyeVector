@@ -6,9 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 EyeVector is a Minecraft client-side mod, shipped for both **Fabric** and **NeoForge**. It triangulates the in-game stronghold location from the trajectories of thrown Eyes of Ender: throw one, move away, throw another, and it computes the intersection of the two flight lines (or averages three intersections in 3-point mode) and prints the result to chat.
 
-- Minecraft: 26.1–26.2, Java 25+
+- Minecraft: 26.1–26.4.1 on Fabric, 26.3–26.4.1 on NeoForge, Java 25+ (NeoForge 1.21.1 lives on the `1.21.1` branch)
 - Fabric: Fabric Loader 0.19.3+, Fabric API required
-- NeoForge: 26.2.0.87+ (ModDevGradle)
+- NeoForge: 26.3+ (ModDevGradle). `neo_version` is what we compile against; `neo_version_range` is what the jar accepts
 - Client-only mod on both loaders
 
 ## Project layout
@@ -50,7 +50,7 @@ Two classes per loader, both under `com.eyevector`:
   - Successful calculation clears `throwDataList`; a parallel-lines failure keeps recorded throws so the user only needs one more throw.
   - Changing `measurementMode` via command clears `throwDataList` (recording state is tied to the mode).
 
-- **`EyeVectorCommand`** — builds the Brigadier command tree (`/eyevector mode|distance|precision|reset|status`). Fabric: `FabricClientCommandSource`/`ClientCommands`, feedback via `context.getSource().sendFeedback(...)`. NeoForge: `CommandSourceStack`/`Commands`, feedback via `context.getSource().sendSuccess(() -> ..., false)`. Calls the static setters/getters on the loader's main class. All user-facing text goes through `Component.translatable(...)` keys.
+- **`EyeVectorCommand`** — builds the Brigadier command tree (`/eyevector mode|distance|precision|reset|status`). Fabric: `FabricClientCommandSource`/`ClientCommands`, feedback via `context.getSource().sendFeedback(...)`. NeoForge: `CommandSourceStack`/`Commands`, feedback via `context.getSource().sendSuccess(() -> ..., false)`. On NeoForge, never use `.suggests(lambda)`: since 26.4 it crashes on login ("Invalid suggestion type") even though it compiles; use the `SuggestedInteger` argument type. Calls the static setters/getters on the loader's main class. All user-facing text goes through `Component.translatable(...)` keys.
 
 ## Localization
 

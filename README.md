@@ -4,8 +4,8 @@ A Minecraft mod that calculates stronghold coordinates using triangulation from 
 
 ## Requirements
 
-- **Minecraft**: 26.1 - 26.2
-- **Loader**: Fabric Loader 0.19.3+ (with Fabric API) or NeoForge 26.2.0.87+
+- **Minecraft**: 26.1 - 26.4.1 (Fabric), 26.3 - 26.4.1 (NeoForge; use 2.1.0 for 26.2, or the `1.21.1` build for 1.21.1)
+- **Loader**: Fabric Loader 0.19.3+ (with Fabric API) or NeoForge 26.3+
 - **Java**: 25+
 
 ## Installation

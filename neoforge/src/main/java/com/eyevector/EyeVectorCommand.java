@@ -11,12 +11,7 @@ public class EyeVectorCommand {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext registryAccess) {
 		dispatcher.register(Commands.literal("eyevector")
 			.then(Commands.literal("mode")
-				.then(Commands.argument("count", IntegerArgumentType.integer(2, 3))
-					.suggests((context, builder) -> {
-						builder.suggest(2, Component.translatable("eyevector.suggest.mode.2"));
-						builder.suggest(3, Component.translatable("eyevector.suggest.mode.3"));
-						return builder.buildFuture();
-					})
+				.then(Commands.argument("count", SuggestedInteger.of(2, 3, "eyevector.suggest.mode.", 2, 3))
 					.executes(context -> {
 						int count = IntegerArgumentType.getInteger(context, "count");
 						EyeVectorMod.setMeasurementMode(count);
@@ -28,15 +23,7 @@ public class EyeVectorCommand {
 				)
 			)
 			.then(Commands.literal("distance")
-				.then(Commands.argument("blocks", IntegerArgumentType.integer(16, 500))
-					.suggests((context, builder) -> {
-						builder.suggest(16, Component.translatable("eyevector.suggest.distance.16"));
-						builder.suggest(30, Component.translatable("eyevector.suggest.distance.30"));
-						builder.suggest(50, Component.translatable("eyevector.suggest.distance.50"));
-						builder.suggest(100, Component.translatable("eyevector.suggest.distance.100"));
-						builder.suggest(200, Component.translatable("eyevector.suggest.distance.200"));
-						return builder.buildFuture();
-					})
+				.then(Commands.argument("blocks", SuggestedInteger.of(16, 500, "eyevector.suggest.distance.", 16, 30, 50, 100, 200))
 					.executes(context -> {
 						int distance = IntegerArgumentType.getInteger(context, "blocks");
 						EyeVectorMod.setMinDistance(distance);

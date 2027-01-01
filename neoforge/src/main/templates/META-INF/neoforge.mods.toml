@@ -11,7 +11,7 @@ Throw two Eyes of Ender and triangulate the stronghold location from their fligh
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
-    versionRange="[${neo_version},)"
+    versionRange="${neo_version_range}"
     ordering="NONE"
     side="CLIENT"
 
